@@ -1,0 +1,8 @@
+.venv
+**/node_modules
+**/.next
+**/test-results
+runtime
+.env
+.env.local
+.git

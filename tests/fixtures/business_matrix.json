@@ -1,0 +1,186 @@
+[
+  {
+    "name": "Neemcloth Skin",
+    "industry": "D2C skincare",
+    "currency": "INR",
+    "goal": "contribution",
+    "event": "purchase",
+    "family": "purchases",
+    "window": "7 day click",
+    "rows": [
+      [
+        "Gloss Clicks",
+        9000,
+        0,
+        0
+      ],
+      [
+        "Refill Sets",
+        12000,
+        35,
+        45000
+      ]
+    ],
+    "target_cpa": "600",
+    "target_roas": "2",
+    "minimum": 8,
+    "settled": true,
+    "expect": [
+      "pause",
+      "scale"
+    ]
+  },
+  {
+    "name": "Cedar Network SaaS",
+    "industry": "B2B software",
+    "currency": "USD",
+    "goal": "conversions",
+    "event": "qualified lead",
+    "family": "qualified_leads",
+    "window": "30 day click",
+    "rows": [
+      [
+        "Security webinar",
+        1500,
+        35,
+        ""
+      ],
+      [
+        "Awareness e-book",
+        1100,
+        2,
+        ""
+      ]
+    ],
+    "target_cpa": "90",
+    "minimum": 12,
+    "settled": true,
+    "expect": [
+      "review",
+      "scale"
+    ]
+  },
+  {
+    "name": "Pathway Admissions",
+    "industry": "Education",
+    "currency": "INR",
+    "goal": "conversions",
+    "event": "qualified application",
+    "family": "conversions",
+    "window": "14 day click",
+    "rows": [
+      [
+        "Graduate applications",
+        22500,
+        0,
+        ""
+      ],
+      [
+        "Admissions launch",
+        18000,
+        0,
+        ""
+      ]
+    ],
+    "target_cpa": "1550",
+    "minimum": 10,
+    "settled": false,
+    "expect": [
+      "review",
+      "review"
+    ]
+  },
+  {
+    "name": "Tamarind at Home",
+    "industry": "Restaurant delivery",
+    "currency": "INR",
+    "goal": "contribution",
+    "event": "paid order",
+    "family": "purchases",
+    "window": "1 day click",
+    "rows": [
+      [
+        "Dinner bundles",
+        3000,
+        15,
+        "-1800"
+      ],
+      [
+        "Family meal",
+        8500,
+        75,
+        30000
+      ]
+    ],
+    "target_cpa": "500",
+    "target_roas": "2",
+    "minimum": 8,
+    "settled": true,
+    "expect": [
+      "reduce",
+      "scale"
+    ]
+  },
+  {
+    "name": "Cuppa Parcel",
+    "industry": "Subscription ecommerce",
+    "currency": "EUR",
+    "goal": "revenue",
+    "event": "first paid subscription",
+    "family": "conversions",
+    "window": "7 day click",
+    "rows": [
+      [
+        "Subscriptions",
+        1750,
+        45,
+        6000
+      ],
+      [
+        "Low-volume experiment",
+        45,
+        1,
+        900
+      ]
+    ],
+    "target_cpa": "80",
+    "target_roas": "1.75",
+    "minimum": 7,
+    "settled": true,
+    "expect": [
+      "review",
+      "scale"
+    ]
+  },
+  {
+    "name": "Northmark Agency",
+    "industry": "Lead-generation agency",
+    "currency": "GBP",
+    "goal": "conversions",
+    "event": "contactable qualified lead",
+    "family": "qualified_leads",
+    "window": "7 day click",
+    "rows": [
+      [
+        "Service comparison",
+        1800,
+        80,
+        ""
+      ],
+      [
+        "Commercial inquiries",
+        2160,
+        45,
+        ""
+      ]
+    ],
+    "target_cpa": "60",
+    "minimum": 15,
+    "settled": true,
+    "restrictions": "Only approved landing pages may receive spend. Signed approval pending.",
+    "expect": [
+      "review",
+      "review"
+    ]
+  }
+]

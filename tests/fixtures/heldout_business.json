@@ -1,0 +1,33 @@
+{
+  "name": "Harbor Shelf Cooperative",
+  "profile": {
+    "currency": "CAD",
+    "objective": "revenue"
+  },
+  "goals": {
+    "target_cpa": "80",
+    "target_roas": "2",
+    "remaining_budget": "2100",
+    "maximum_increase_pct": 20,
+    "minimum_conversions": 10
+  },
+  "events": [
+    {
+      "name": "Store reservation",
+      "spend": 9100,
+      "outcomes": 160,
+      "revenue": 33000
+    },
+    {
+      "name": "Corporate sampler",
+      "spend": 3000,
+      "outcomes": 10,
+      "revenue": 1900
+    }
+  ],
+  "expect": {
+    "allocation_name": "Store reservation",
+    "funded": "1820",
+    "unallocated": "280"
+  }
+}

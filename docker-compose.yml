@@ -1,0 +1,19 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    environment:
+      ADWISE_PUBLIC_ORIGIN: http://127.0.0.1:3000
+    ports:
+      - 127.0.0.1:8000:8000
+    volumes:
+      - storage:/app/runtime
+  web:
+    build: apps/web
+    depends_on:
+      - api
+    ports:
+      - 127.0.0.1:3000:3000
+volumes:
+  storage:
