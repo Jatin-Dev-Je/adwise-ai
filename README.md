@@ -6,12 +6,24 @@ Adwise AI is a local workspace for performance marketers and agencies. Bring a
 campaign export, check which reports support a decision, and build a budget
 scenario that respects your targets and spending limits.
 
-[Quick start](#quick-start) · [Try the demo](#try-the-demo) ·
+[Watch the demo](#product-demo) · [Quick start](#quick-start) · [Try the demo](#try-the-demo) ·
 [Architecture](docs/ARCHITECTURE.md) · [Current release](IMPLEMENTATION_STATUS.md)
 
-![Adwise AI dashboard with synthetic campaign data, a performance trend, and priority actions](docs/images/overview.png)
+## Product demo
 
-*The screenshot shows the synthetic Nila & Co. demo workspace.*
+**Where should the next ₹1 lakh go?** Follow a drop in return on ad spend
+through the analyst, campaign review, and two budget scenarios in the
+synthetic Nila & Co. workspace.
+
+[![Animated preview of the Adwise AI budget walkthrough. Select to download the full 50-second video.](docs/images/adwise-preview.gif)](https://github.com/Jatin-Dev-Je/adwise-ai/releases/download/product-demo/Adwise-AI-Demo-1080p.mp4)
+
+[**Full HD video** · 50 seconds · 26 MB](https://github.com/Jatin-Dev-Je/adwise-ai/releases/download/product-demo/Adwise-AI-Demo-1080p.mp4) ·
+[720p video · 7 MB](https://github.com/Jatin-Dev-Je/adwise-ai/raw/refs/heads/main/apps/web/public/demo/adwise-720p.mp4) ·
+[Text walkthrough](apps/web/public/demo/walkthrough.txt)
+
+After [local setup](#quick-start), select **Watch demo** on the
+[product home](http://127.0.0.1:3000/welcome) or workspace overview to play
+the video offline.
 
 ## What you can do
 
@@ -54,6 +66,7 @@ Google campaign records. The demo runs in offline analysis mode without a key.
 4. For your own data, choose **New workspace**, set your targets and budget, and upload a report from **Data sources**. The same page offers a CSV template and a downloadable demo export.
 
 [Product home preview](docs/images/product-home.png) ·
+[Overview preview](docs/images/overview.png) ·
 [Budget planner preview](docs/images/budget.png) ·
 [Analyst preview](docs/images/analyst.png)
 
@@ -77,7 +90,7 @@ Pop-Location
 ```
 
 The Playwright suite uses Microsoft Edge on Windows. The current validation
-includes 21 backend tests, five browser journeys, and a Next.js production
+includes 21 backend tests, six browser journeys, and a Next.js production
 build. The API tests cover six synthetic businesses and one held-out fixture.
 
 ## Release scope

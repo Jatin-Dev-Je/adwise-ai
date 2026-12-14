@@ -15,6 +15,7 @@ import {CreativeLibrary} from "./creatives";
 import {RecommendationHistory,RecommendationReview} from "./recommendation-review";
 import {EvaluationReport,ManagementBrief} from "./decision-insights";
 import {Welcome} from "./welcome";
+import {DemoVideo} from "./demo-video";
 
 const workspaceNav = [
  {href:"/",name:"Overview",icon:LayoutDashboard},
@@ -133,7 +134,7 @@ export function WorkspaceApp() {
   </aside>
   <div className="main-shell">
    <header className="topbar"><div className="breadcrumb"><button className="icon-button mobile-menu" aria-label="Open navigation" aria-controls="workspace-navigation" aria-expanded={menu} onClick={()=>setMenu(!menu)}><Menu size={19}/></button><span className="mobile-brand"><BrandMark/></span><span className="crumb-parent">Workspace</span><span className="crumb-divider">/</span><b>{pageName}</b></div>
-   <div className="topbar-right">{section!=="analyst"&&<Link className="button small analyst-shortcut" href="/analyst"><Sparkles size={14}/> Ask analyst</Link>}{workspace?.demo&&<span className="pill demo-pill"><span className="pill-dot"/> Synthetic demo</span>}<Link className="icon-button help-button" href="/evaluation" aria-label="Evaluation and evidence coverage"><CircleHelp size={17}/></Link></div></header>
+   <div className="topbar-right">{section==="overview"&&<DemoVideo/>}{section!=="analyst"&&<Link className="button small analyst-shortcut" href="/analyst"><Sparkles size={14}/> Ask analyst</Link>}{workspace?.demo&&<span className="pill demo-pill"><span className="pill-dot"/> Synthetic demo</span>}<Link className="icon-button help-button" href="/evaluation" aria-label="Evaluation and evidence coverage"><CircleHelp size={17}/></Link></div></header>
    <main id="main-content" className="main-content">
     <div className="page-heading"><div className="page-title"><span className="page-icon" aria-hidden="true"><PageIcon size={23} strokeWidth={1.9}/></span><div><h1>{campaign?.name??pageName}</h1><p>{campaign?platformName(campaign.platform)+" · "+campaign.campaign_id:pageDescription[section]}</p></div></div>
     {["overview","campaigns","recommendations","reports","budget","creatives"].includes(section)&&<div className="page-actions">

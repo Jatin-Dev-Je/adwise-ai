@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Database, GitCompareArrows, Globe2, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Database, GitCompareArrows, Globe2, Play, ShieldCheck, Sparkles } from "lucide-react";
+import { DemoVideo } from "./demo-video";
 import { Logo } from "./ui";
 import overviewPreview from "../public/adwise-preview.webp";
 import "./welcome.css";
@@ -54,19 +55,19 @@ export function Welcome({ onDemo }: { onDemo: () => void }) {
               </div>
               <div className="product-proof"><ShieldCheck size={17} /> Local workspace <span aria-hidden="true" /> Demo runs without an API key</div>
             </div>
-            <figure className="product-preview">
-              <div className="product-window" aria-hidden="true">
+            <DemoVideo>
+              <span className="product-window" aria-hidden="true">
                 <span className="window-dots"><i/><i/><i/></span>
                 <span><Globe2 size={13} /> Adwise workspace</span>
-                <span className="window-demo">Synthetic demo</span>
-              </div>
+                <span className="window-demo"><Play size={12} fill="currentColor" /> Watch demo <span>0:50</span></span>
+              </span>
               <Image
                 src={overviewPreview}
                 sizes="(max-width: 850px) 100vw, 56vw"
                 alt="Adwise dashboard with synthetic campaign metrics, a spend chart and recommended actions"
                 loading="eager"
               />
-            </figure>
+            </DemoVideo>
           </section>
           <section id="workflow" className="product-section product-container">
             <div className="product-section-heading">

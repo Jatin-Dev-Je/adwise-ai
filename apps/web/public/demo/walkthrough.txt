@@ -1,0 +1,35 @@
+Adwise AI | Product demo
+50 seconds • Instrumental music and interface sounds • No spoken narration
+
+00:00  Where should the next ₹1,00,000 go?
+The Nila & Co. workspace uses synthetic advertising data.
+
+00:04  Overview
+Switch the 30-day Meta campaign chart from spend to attributed revenue.
+
+00:09  AI analyst
+Ask why return on ad spend (ROAS) changed over the last 14 days.
+The offline analyst compares two 14-day periods, leaving out one incomplete
+day. ROAS fell from 3.21× to 3.05×.
+
+00:17  Campaign contributions
+Winter Lookbook contributed −0.127× to the change, Warm Retargeting −0.025×
+and Everyday Essentials −0.010×. This identifies where the change appeared.
+The cause remains unconfirmed.
+
+00:21  Recommendations
+Winter Lookbook cost ₹877.14 per outcome against a ₹520 target. Inspect the
+evidence and save the recommendation for a manager to review.
+
+00:28  Budget planner
+The conservative scenario proposes ₹42,574 for Everyday Essentials. The
+balanced scenario adds ₹20,801.50 for Warm Retargeting. Winter Lookbook
+misses the cost target and receives no additional allocation.
+
+00:40  Balanced plan
+Of ₹1,00,000, the scenario proposes ₹63,375.50 and leaves ₹36,624.50
+unallocated for the next review. Adwise does not spend money automatically.
+
+00:45  Adwise AI
+Know where to spend next.
+https://github.com/Jatin-Dev-Je/adwise-ai
