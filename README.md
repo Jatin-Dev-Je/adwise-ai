@@ -38,7 +38,8 @@ Set-Location adwise-ai
 .\scripts\start.ps1
 ```
 
-Open [Adwise AI](http://127.0.0.1:3000). The local
+Open the [Adwise workspace](http://127.0.0.1:3000) or visit the
+[product home](http://127.0.0.1:3000/welcome). The local
 [API reference](http://127.0.0.1:8000/docs) is available while the backend runs.
 SQLite stores workspace data under `runtime/`.
 
@@ -52,6 +53,7 @@ Google campaign records. The demo runs in offline analysis mode without a key.
 3. Open **Budget planner**, change a spending limit, and compare the projected allocation and unallocated cash.
 4. For your own data, choose **New workspace**, set your targets and budget, and upload a report from **Data sources**. The same page offers a CSV template and a downloadable demo export.
 
+[Product home preview](docs/images/product-home.png) ·
 [Budget planner preview](docs/images/budget.png) ·
 [Analyst preview](docs/images/analyst.png)
 
@@ -75,7 +77,7 @@ Pop-Location
 ```
 
 The Playwright suite uses Microsoft Edge on Windows. The current validation
-includes 21 backend tests, four browser journeys, and a Next.js production
+includes 21 backend tests, five browser journeys, and a Next.js production
 build. The API tests cover six synthetic businesses and one held-out fixture.
 
 ## Release scope

@@ -38,11 +38,11 @@ Original HackerRank candidate archive and output hashes still match.
   semantic guardrails without sending data to a provider.
 - All four Alembic revisions applied to a clean SQLite database with no
   detected schema drift.
-- 4 Edge end-to-end journeys passed, including investigation follow-ups,
+- 5 Edge end-to-end journeys passed, including the product landing and demo handoff, investigation follow-ups,
   source upload and mapping, budget changes, manager review, creative inspection,
   report export, and mobile layout.
 - The Next.js production build and TypeScript checks passed.
-- Captured 17 images in `runtime/screenshots/`, including mobile overview.
+- Captured the product landing and workspace routes in `runtime/screenshots/`, including the mobile overview.
 
 ## Remaining limitations
 

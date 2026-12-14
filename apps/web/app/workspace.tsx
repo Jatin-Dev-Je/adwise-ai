@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import {usePathname,useRouter} from "next/navigation";
-import {useEffect,useState} from "react";
-import {Activity, ArrowDownToLine, ArrowLeft, ArrowRight, BarChart3, CalendarDays, ChartNoAxesCombined, ChevronDown, CircleHelp, ClipboardList, Database, FlaskConical, Image, LayoutDashboard, Menu, Plus, Settings2, ShieldCheck, Sparkles, Upload} from "lucide-react";
+import {useEffect,useRef,useState} from "react";
+import {Activity, ArrowDownToLine, ArrowLeft, ArrowRight, BarChart3, CalendarDays, ChartNoAxesCombined, ChevronDown, CircleHelp, ClipboardList, Database, FlaskConical, Image, LayoutDashboard, Menu, Plus, Settings2, ShieldCheck, SlidersHorizontal, Sparkles, Target, TrendingUp, Upload, Wallet, Coins, BadgeCheck, AppWindow, Building2} from "lucide-react";
 import {Analysis,api,fmt,label,metric,platformName,query,shortDate,Workspace,workUrl} from "./data";
-import {CampaignTable,Empty,ErrorBanner,Logo,MetricCard,RecommendationsPreview,TrendChart} from "./ui";
+import {BrandMark,CampaignTable,Empty,ErrorBanner,Logo,MetricCard,RecommendationsPreview,TrendChart} from "./ui";
 import {Budget} from "./budget";
 import {Imports} from "./imports";
 import {Settings} from "./settings";
@@ -14,6 +14,7 @@ import {Analyst,AISettings} from "./analyst-console";
 import {CreativeLibrary} from "./creatives";
 import {RecommendationHistory,RecommendationReview} from "./recommendation-review";
 import {EvaluationReport,ManagementBrief} from "./decision-insights";
+import {Welcome} from "./welcome";
 
 const workspaceNav = [
  {href:"/",name:"Overview",icon:LayoutDashboard},
@@ -31,11 +32,11 @@ const managementNav = [
  {href:"/ai-settings",name:"AI settings",icon:ShieldCheck},
 ];
 const definitions = [
- {key:"spend",title:"Total spend"},
- {key:"revenue",title:"Attributed revenue"},
- {key:"roas",title:"Return on ad spend"},
- {key:"cpa",title:"Cost per acquisition"},
- {key:"outcomes",title:"Qualifying outcomes"},
+ {key:"spend",title:"Total spend",icon:Wallet,tone:"violet"},
+ {key:"revenue",title:"Attributed revenue",icon:Coins,tone:"teal"},
+ {key:"roas",title:"Return on ad spend",icon:TrendingUp,tone:"blue"},
+ {key:"cpa",title:"Cost per outcome",icon:Target,tone:"amber"},
+ {key:"outcomes",title:"Qualifying outcomes",icon:BadgeCheck,tone:"rose"},
 ];
 const pageDescription:Record<string,string>={
  overview:"Monitor campaign efficiency and decide where to invest next.",
@@ -68,10 +69,13 @@ export function WorkspaceApp() {
  const [error,setError]=useState("");
  const [menu,setMenu]=useState(false);
  const [busy,setBusy]=useState(true);
+ const demoRequested=useRef(false);
  useEffect(()=>{
   session??=api("/session",{method:"POST"});
   session.then(({workspaces:items})=>{setWorkspaces(items);const remembered=localStorage.getItem("adwise-workspace");
-   setId(items.find(item=>item.id===remembered)?.id??items[0]?.id??"");})
+   const demo=demoRequested.current?items.find(item=>item.demo):undefined;
+   if(demo)localStorage.setItem("adwise-workspace",demo.id);
+   setId(demo?.id??items.find(item=>item.id===remembered)?.id??items[0]?.id??"");})
    .catch(e=>{session=undefined;setError(e.message);setBusy(false);});
  },[]);
  useEffect(()=>{
@@ -106,27 +110,34 @@ export function WorkspaceApp() {
  const reportHref=workspace?"/api"+workUrl(workspace.id)+"/report.csv"+query(data?.segment??null,days):"";
  const campaignId=path.split("/")[2];
  const campaign=data?.campaigns.find(item=>item.key===campaignId);
- if(section==="welcome")return <Welcome onDemo={()=>{const demo=workspaces.find(item=>item.demo);if(demo)changeWorkspace(demo.id);}}/>;
+ const PageIcon=[...workspaceNav,...managementNav].find(item=>item.href===(section==="overview"?"/":"/"+section))?.icon
+  ?? (section==="new-workspace"?Building2:section==="recommendation-history"?ClipboardList:ShieldCheck);
+ if(section==="welcome")return <Welcome onDemo={()=>{
+  const demo=workspaces.find(item=>item.demo);
+  if(demo)changeWorkspace(demo.id);
+  else demoRequested.current=true;
+ }}/>;
  return <div className="shell">
+  <a className="skip-link" href="#main-content">Skip to content</a>
   {menu&&<button className="scrim" onClick={()=>setMenu(false)} aria-label="Close navigation"/>}
   <aside className={"sidebar "+(menu?"open":"")}><Link href="/" className="brand-link" aria-label="Adwise overview"><Logo/></Link>
     <div className="workspace-switch"><span className="workspace-avatar">{workspace?.profile.name.slice(0,1).toUpperCase()??"A"}</span>
     <select aria-label="Switch workspace" value={workspaceId} onChange={e=>e.target.value==="new"?router.push("/new-workspace"):changeWorkspace(e.target.value)}>
       {!workspace&&<option value="">Loading workspace</option>}{workspaces.map(item=><option key={item.id} value={item.id}>{item.profile.name}</option>)}<option value="new">+ New workspace</option>
     </select><ChevronDown size={14} className="switch-chevron"/></div>
-    <div className="sidebar-nav">
-      <p className="nav-heading">Workspace</p>{workspaceNav.map(item=><Link key={item.href} href={item.href} className={section===(item.href==="/"?"overview":item.href.slice(1))?"active":""}><item.icon size={17}/>{item.name}</Link>)}
-      <p className="nav-heading">Manage</p>{managementNav.map(item=><Link key={item.href} href={item.href} className={"/"+section===item.href?"active":""}><item.icon size={17}/>{item.name}</Link>)}
-    </div>
-    <div className="sidebar-bottom"><Link href="/evaluation"><ShieldCheck size={16}/> Evaluation</Link><div className="workspace-foot"><span className="account-icon">{workspace?.demo?"D":"W"}</span><div><b>{workspace?.demo?"Demo workspace":"Local workspace"}</b><small>{workspace?.demo?"Synthetic advertising data":"Private browser session"}</small></div></div></div>
+    <nav className="sidebar-nav" id="workspace-navigation" aria-label="Workspace pages">
+      <p className="nav-heading">Workspace</p>{workspaceNav.map(item=><Link key={item.href} href={item.href} aria-current={section===(item.href==="/"?"overview":item.href.slice(1))?"page":undefined} className={section===(item.href==="/"?"overview":item.href.slice(1))?"active":""}><item.icon size={17}/>{item.name}</Link>)}
+      <p className="nav-heading">Manage</p>{managementNav.map(item=><Link key={item.href} href={item.href} aria-current={"/"+section===item.href?"page":undefined} className={"/"+section===item.href?"active":""}><item.icon size={17}/>{item.name}</Link>)}
+    </nav>
+    <div className="sidebar-bottom"><Link href="/evaluation" aria-current={section==="evaluation"?"page":undefined}><ShieldCheck size={16}/> Evaluation</Link><Link href="/welcome"><AppWindow size={16}/> Product home</Link><div className="workspace-foot"><span className="account-icon">{workspace?.demo?"D":"W"}</span><div><b>{workspace?.demo?"Demo workspace":"Local workspace"}</b><small>{workspace?.demo?"Synthetic advertising data":"Private browser session"}</small></div></div></div>
   </aside>
   <div className="main-shell">
-   <header className="topbar"><div className="breadcrumb"><button className="icon-button mobile-menu" aria-label="Open navigation" onClick={()=>setMenu(!menu)}><Menu size={19}/></button><span className="crumb-parent">Workspace</span><span className="crumb-divider">/</span><b>{pageName}</b></div>
-   <div className="topbar-right">{workspace?.demo&&<span className="pill demo-pill"><span className="pill-dot"/> Synthetic demo</span>}<Link className="icon-button help-button" href="/evaluation" aria-label="Evaluation and evidence coverage"><CircleHelp size={17}/></Link></div></header>
-   <main className="main-content">
-    <div className="page-heading"><div><h1>{campaign?.name??pageName}</h1><p>{campaign?platformName(campaign.platform)+" · "+campaign.campaign_id:pageDescription[section]}</p></div>
+   <header className="topbar"><div className="breadcrumb"><button className="icon-button mobile-menu" aria-label="Open navigation" aria-controls="workspace-navigation" aria-expanded={menu} onClick={()=>setMenu(!menu)}><Menu size={19}/></button><span className="mobile-brand"><BrandMark/></span><span className="crumb-parent">Workspace</span><span className="crumb-divider">/</span><b>{pageName}</b></div>
+   <div className="topbar-right">{section!=="analyst"&&<Link className="button small analyst-shortcut" href="/analyst"><Sparkles size={14}/> Ask analyst</Link>}{workspace?.demo&&<span className="pill demo-pill"><span className="pill-dot"/> Synthetic demo</span>}<Link className="icon-button help-button" href="/evaluation" aria-label="Evaluation and evidence coverage"><CircleHelp size={17}/></Link></div></header>
+   <main id="main-content" className="main-content">
+    <div className="page-heading"><div className="page-title"><span className="page-icon" aria-hidden="true"><PageIcon size={23} strokeWidth={1.9}/></span><div><h1>{campaign?.name??pageName}</h1><p>{campaign?platformName(campaign.platform)+" · "+campaign.campaign_id:pageDescription[section]}</p></div></div>
     {["overview","campaigns","recommendations","reports","budget","creatives"].includes(section)&&<div className="page-actions">
-     {data&&data.segments.length>0&&<label className="toolbar-control"><span className="sr-only">Reporting segment</span><select value={segment??data.segment??""} onChange={e=>setSegment(e.target.value)}>{data.segments.map(item=><option key={item.id} value={item.id}>{platformName(item.platform)} · {item.currency} · {label(item.level)}{data.segments.filter(x=>x.platform===item.platform).length>1?" · "+(item.event||"unknown event")+(item.attribution?" · "+item.attribution:"")+(item.dimensions?" · "+item.dimensions:""):""}</option>)}</select></label>}
+     {data&&data.segments.length>0&&<label className="toolbar-control"><SlidersHorizontal size={15} aria-hidden="true"/><span className="sr-only">Reporting segment</span><select value={segment??data.segment??""} onChange={e=>setSegment(e.target.value)}>{data.segments.map(item=><option key={item.id} value={item.id}>{platformName(item.platform)} · {item.currency} · {label(item.level)}{data.segments.filter(x=>x.platform===item.platform).length>1?" · "+(item.event||"unknown event")+(item.attribution?" · "+item.attribution:"")+(item.dimensions?" · "+item.dimensions:""):""}</option>)}</select></label>}
      {section!=="budget"&&<label className="toolbar-control period"><CalendarDays size={15}/><span className="sr-only">Reporting period</span><select value={days} onChange={e=>setDays(Number(e.target.value))}><option value={7}>Last 7 days</option><option value={30}>Last 30 days</option><option value={90}>Last 90 days</option></select></label>}
      {section==="overview"&&<Link className="button primary" href="/data"><Upload size={15}/> Import data</Link>}
     </div>}</div>
@@ -152,16 +163,10 @@ export function WorkspaceApp() {
  </div>;
 }
 
-function Welcome({onDemo}:{onDemo:()=>void}) {
- return <main className="welcome"><header className="welcome-nav"><Logo/><Link href="/" className="button">Open workspace <ArrowRight size={15}/></Link></header>
- <section className="welcome-intro"><div><h1>Make your next advertising dollar count.</h1><p>Bring campaign reports and business targets into one workspace. Review what’s working and test how different budget choices might perform.</p><div className="button-row"><Link className="button primary" href="/" onClick={onDemo}>Open synthetic demo <ArrowRight size={16}/></Link><Link className="button" href="/new-workspace">Create a local workspace</Link></div></div>
- <div className="panel welcome-steps"><div><Database size={21}/><h2>Import a campaign export</h2><p>Review the column mapping and reporting dates.</p></div><div><ShieldCheck size={21}/><h2>Check the evidence</h2><p>See how each metric and recommendation was calculated.</p></div><div><BarChart3 size={21}/><h2>Simulate your next budget</h2><p>Compare projected outcomes and see which limits apply.</p></div></div></section></main>;
-}
-
 function Overview({data,workspace}:{data:Analysis;workspace:Workspace}) {
  const segment=data.segments.find(item=>item.id===data.segment);
  return <div className="stack overview">
-  <div className="metric-grid">{definitions.map(({key,title})=><MetricCard key={key} name={key==="cpa"?"Cost per outcome":title} item={data.metrics[key]} currency={data.currency} delta={data.changes.week?.[key]?.change_pct}/>)}</div>
+  <div className="metric-grid">{definitions.map(({key,title,icon,tone})=><MetricCard key={key} name={title} icon={icon} tone={tone} item={data.metrics[key]} currency={data.currency} delta={data.changes.week?.[key]?.change_pct}/>)}</div>
   <ManagementBrief data={data}/>
   <div className="overview-grid"><TrendChart data={data}/><RecommendationsPreview items={data.recommendations}/></div>
   <div className="quality-strip"><div className="quality-icon"><ShieldCheck size={19}/></div><div><b>Evidence quality</b><span>{data.rows.toLocaleString("en-IN")} compatible rows · {data.delayed_rows?data.delayed_rows+" records after the evidence cutoff":data.pending_rows?data.pending_rows+" unsettled rows":"Cutoff-visible reports"}</span></div><span className="segment-label">{segment?.attribution||"Attribution unspecified"}</span><Link href="/data">Review sources <ArrowRight size={14}/></Link></div>
@@ -172,7 +177,7 @@ function Overview({data,workspace}:{data:Analysis;workspace:Workspace}) {
 
 function CampaignDetail({campaign,data}:{campaign:Analysis["campaigns"][number];data:Analysis}) {
  return <div className="stack"><Link href="/campaigns" className="button small self-start"><ArrowLeft size={15}/> All campaigns</Link>
-  <div className="metric-grid">{definitions.map(({key,title})=><MetricCard key={key} name={key==="cpa"?"Cost per outcome":title} item={campaign.metrics[key]} currency={campaign.currency}/>)}</div>
+  <div className="metric-grid">{definitions.map(({key,title,icon,tone})=><MetricCard key={key} name={title} icon={icon} tone={tone} item={campaign.metrics[key]} currency={campaign.currency}/>)}</div>
   <section className="panel"><div className="panel-heading"><div><h2>How these metrics were calculated</h2><p>Definitions, periods and recorded inputs</p></div></div><div className="padded stack compact-stack">
   {["spend","outcomes","cpa","roas","cac","aov","contribution"].map(key=>{const result=campaign.metrics[key];return <details key={key}><summary>{label(key)} · {metric(result.value,result.unit,data.currency)}</summary><p>{result.formula}</p><p>{Object.entries(result.inputs).map(([input,value])=>label(input)+" "+(value??"unknown")).join(" · ")}</p><p>{result.period.filter(Boolean).join(" to ")} · {label(result.status)}</p>{result.caveats.map(caveat=><p key={caveat}>{caveat}</p>)}</details>;})}
   </div></section>

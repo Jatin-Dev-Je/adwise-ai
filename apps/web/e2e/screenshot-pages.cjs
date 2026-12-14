@@ -5,7 +5,7 @@ const {chromium}=require("@playwright/test");
 const url="http://127.0.0.1:3000";
 const output=path.resolve(__dirname,"../../../runtime/screenshots");
 const routes=[
- ["welcome","/welcome","Make your next advertising dollar count."],
+ ["welcome","/welcome","Know where to spend next."],
  ["overview","/","Performance trend"],
  ["campaigns","/campaigns","Campaign performance"],
  ["recommendations","/recommendations","Campaign"],
@@ -60,6 +60,9 @@ const routes=[
   await page.goto(url+"/");
   await page.getByRole("heading",{name:"Performance trend"}).waitFor();
   await capture("overview-mobile");
+  await page.goto(url+"/welcome");
+  await page.getByRole("heading",{name:"Know where to spend next.",exact:true}).waitFor();
+  await capture("welcome-mobile");
   if(errors.length)throw Error(errors.join("\n"));
  } finally {await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});
